@@ -2,22 +2,9 @@
 
 **Tier 3 SOC Analyst & Technical Lead** | Detection Engineering · DFIR · SIEM Architecture · Threat Intelligence · Security Assessments
 
-Nigeria-based security practitioner with over six years of experience, currently at [SHELT](https://www.shelt.com), a cybersecurity-as-a-service firm headquartered in Cyprus. I lead technical delivery for managed SOC operations and security assessments across enterprise and banking clients.
+Nigeria-based security practitioner at [SHELT](https://www.shelt.com), a cybersecurity-as-a-service firm headquartered in Cyprus. I lead technical delivery for managed SOC operations and security assessments across enterprise and banking clients.
 
-[Portfolio site](https://princefrank0.github.io/Frank-Chisom-Emmanuel/) · [LinkedIn](https://www.linkedin.com/in/frank-chisom-emmanuel/) · [Email](mailto:emmanuel.frankchisom@gmail.com)
-
-**Live site:** [princefrank0.github.io/Frank-Chisom-Emmanuel](https://princefrank0.github.io/Frank-Chisom-Emmanuel/)
-
----
-
-## In this repository
-
-| Folder | Contents |
-|---|---|
-| [`detection-rules/`](detection-rules/) | 13 Sigma rules for Windows, Linux and database activity monitoring, mapped to MITRE ATT&CK and PCI DSS v4.0 |
-| [`write-ups/`](write-ups/) | Sanitised investigation case studies: a persistent XMRig cryptominer and a system-level web-content injection |
-| [`dashboards/`](dashboards/) | CISO executive dashboard layout as a self-contained HTML page with demo data |
-| [`tools/`](tools/) | Windows network troubleshooting toolkit (batch) |
+[LinkedIn](https://www.linkedin.com/in/YOUR-HANDLE) · [Email](mailto:YOUR-EMAIL)
 
 ---
 
@@ -34,32 +21,13 @@ Nigeria-based security practitioner with over six years of experience, currently
 
 ---
 
-## Experience
-
-**Tier 3 SOC Analyst and Technical Lead** · SHELT · 2026 – present
-Senior escalation point for managed SOC operations across banking and enterprise clients: advanced detection, forensic investigation, incident response, and technical lead on assessments and SIEM projects.
-
-**Technical Support Specialist and Cybersecurity Project Engineer** · MAG Technologies Systems Limited · 2023 – 2026
-Deployed and managed enterprise security platforms from proof of concept to post-implementation support:
-
-- **Cymulate** — breach and attack simulation for continuous threat validation
-- **Velotix** — AI-based data governance and access control
-- **FlowSec** — DDoS protection and traffic mitigation
-- **Validit AI** — AI-driven fraud prevention and verification
-- **Wazuh** — SOC-as-a-service: SIEM and file integrity monitoring
-- **Utimaco HSM** — HSM-as-a-service for cryptographic key management
-
-Also led ransomware protection, API security, brand protection and OSINT initiatives; ran PCI DSS vulnerability scans and awareness training; maintained ISO 27001, NDPR and PCI DSS audit evidence; and introduced project tracking and escalation systems that cut incident resolution time by 30%.
-
----
-
 ## Selected work
 
 > Client names are withheld for confidentiality. Details are generalised.
 
 ### SIEM engineering (FortiSIEM, banking sector)
 
-- **Large-scale asset onboarding** — Onboarded ~300 Linux and Windows assets into FortiSIEM for a banking client using WMI/OMI discovery and Ansible-driven rsyslog pipelines.
+- **Large-scale asset onboarding** — Onboarded over 3,000 Linux and Windows assets into FortiSIEM for banking clients, automating fleet-wide rollout with Group Policy (WMI/OMI discovery for Windows) and Ansible (rsyslog pipelines for Linux).
 - **Disaster recovery implementation** — Delivered a FortiSIEM DR implementation under a tight deadline.
 - **Platform troubleshooting (FortiSIEM 7.5)** — Root cause analysis of storage latency and event dropping; resolved Windows Server 2022 discovery failures (OMI over WMI, Kerberos PTR record issues); macOS agentless onboarding.
 - **Database activity monitoring detections** — Built correlation rules for Imperva SecureSphere DAM CEF logs, mapped to PCI DSS requirements.
@@ -103,16 +71,14 @@ Also led ransomware protection, API security, brand protection and OSINT initiat
 
 ## Tools and technologies
 
-**SIEM / SOAR:** FortiSIEM, Microsoft Sentinel, Wazuh  
-**EDR / Endpoint:** CrowdStrike Falcon, Trend Micro, Microsoft Defender, Microsoft Intune  
-**Network:** FortiGate (HA), Check Point, Cisco Firepower  
-**Breach and attack simulation:** Cymulate  
-**Data security:** Imperva SecureSphere DAM, Velotix, Utimaco HSM  
-**Fraud prevention / DDoS:** Validit AI, SumSub, FlowSec  
-**Cloud / Identity:** Microsoft Entra ID, Azure, Microsoft 365, AWS KMS  
-**Offensive / Simulation:** Atomic Red Team, Metasploit, Nmap, Burp Suite, Kali Linux  
-**Automation:** Ansible, rsyslog, Batch, React  
-**Frameworks:** MITRE ATT&CK, PCI DSS v4.0, NIST CSF 2.0, NIST SP 800-53, NIST IR 8374, ISO/IEC 27001, CIS Benchmarks, CMMI  
+**SIEM / SOAR:** FortiSIEM, Microsoft Sentinel
+**EDR / Endpoint:** CrowdStrike Falcon, Trend Micro, Microsoft Defender, Microsoft Intune
+**Network:** FortiGate (HA), Check Point, Cisco Firepower
+**Data security:** Imperva SecureSphere DAM
+**Cloud / Identity:** Microsoft Entra ID, Azure, Microsoft 365, AWS KMS
+**Offensive / Simulation:** Atomic Red Team, Metasploit, Nmap, Burp Suite, Kali Linux
+**Automation:** Ansible, rsyslog, Batch, React
+**Frameworks:** MITRE ATT&CK, PCI DSS v4.0, NIST CSF 2.0, NIST SP 800-53, NIST IR 8374, ISO/IEC 27001, CIS Benchmarks, CMMI
 
 ---
 
@@ -123,8 +89,6 @@ Also led ransomware protection, API security, brand protection and OSINT initiat
 - IBM — *add certification name*
 - Google — *add certification name*
 - NITDA — *add certification name*
-- EC-Council Certified Security Analyst (ECSA) — issued October 2026
-- EC-Council Certified Incident Handler (ECIH) — *in progress*
 - EC-Council CEH v13 — *in progress*
 
 ---
@@ -133,5 +97,5 @@ Also led ransomware protection, API security, brand protection and OSINT initiat
 
 Open to collaboration on detection engineering, DFIR and SOC maturity work.
 
-- LinkedIn: [linkedin.com/in/frank-chisom-emmanuel](https://www.linkedin.com/in/frank-chisom-emmanuel/)
-- Email: emmanuel.frankchisom@gmail.com
+- LinkedIn: [linkedin.com/in/YOUR-HANDLE](https://www.linkedin.com/in/YOUR-HANDLE)
+- Email: YOUR-EMAIL
