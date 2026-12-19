@@ -1,0 +1,41 @@
+title: Local Account Created by net.exe Under Task Scheduler
+id: 4e91afe4-6671-4f9d-9326-b9b493dd2e45
+status: experimental
+description: |
+    Detects net.exe or net1.exe adding a local user when launched from the
+    Task Scheduler service host. Seen in an investigation where cmd.exe had
+    been hung for eight months running "net user admin <password> /add"
+    under svchost -k netsvcs.
+
+    Triage note: check for the matching 4720 event. A command without the
+    event means the account was attempted but never created.
+references:
+    - https://attack.mitre.org/techniques/T1136/001/
+    - https://attack.mitre.org/techniques/T1053/005/
+author: Frank Chisom Emmanuel
+date: 2026-12-19
+tags:
+    - attack.persistence
+    - attack.t1136.001
+    - attack.execution
+    - attack.t1053.005
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection_net:
+        Image|endswith:
+            - '\net.exe'
+            - '\net1.exe'
+        CommandLine|contains|all:
+            - ' user '
+            - '/add'
+    selection_lineage:
+        - ParentImage|endswith: '\taskeng.exe'
+        - ParentCommandLine|contains:
+              - 'svchost.exe -k netsvcs'
+              - 'cmd.exe /c net user'
+    condition: selection_net and selection_lineage
+falsepositives:
+    - Approved provisioning tasks. These should be rare on servers and documented.
+level: high

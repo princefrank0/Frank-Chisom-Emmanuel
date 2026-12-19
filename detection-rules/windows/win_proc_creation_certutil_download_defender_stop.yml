@@ -1,0 +1,42 @@
+title: Certutil Download or Decode, or Defender Stopped From the Command Line
+id: c90ddc52-3c78-4a77-b75b-1b7bfbf43a0f
+status: experimental
+description: |
+    Detects two post-exploitation steps seen together on a compromised IIS
+    server: certutil used to download or decode a payload, and an attempt
+    to stop the Microsoft Defender service with sc.exe or net.exe.
+references:
+    - https://attack.mitre.org/techniques/T1105/
+    - https://attack.mitre.org/techniques/T1562/001/
+author: Frank Chisom Emmanuel
+date: 2026-12-19
+tags:
+    - attack.command-and-control
+    - attack.t1105
+    - attack.defense-evasion
+    - attack.t1140
+    - attack.t1562.001
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection_certutil:
+        Image|endswith: '\certutil.exe'
+        CommandLine|contains:
+            - '-urlcache'
+            - '/urlcache'
+            - '-decode'
+            - '/decode'
+    selection_defender_img:
+        Image|endswith:
+            - '\sc.exe'
+            - '\net.exe'
+            - '\net1.exe'
+    selection_defender_cmd:
+        CommandLine|contains|all:
+            - 'stop'
+            - 'WinDefend'
+    condition: selection_certutil or (selection_defender_img and selection_defender_cmd)
+falsepositives:
+    - Administrators decoding certificates with certutil -decode. Review the source and output path.
+level: high

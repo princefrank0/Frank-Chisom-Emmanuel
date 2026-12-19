@@ -1,0 +1,28 @@
+title: Scheduled Task With an ARTEX-Style Name
+id: 079e0130-dc73-43f2-b606-ec026db07547
+status: experimental
+description: |
+    Detects creation of scheduled tasks whose names begin with the prefixes
+    used by the ARTEX attack tool. The suffix changes on every run, so the
+    rule matches the prefix only. Tasks were recreated by SYSTEM after
+    cleanup until the replaced binaries that created them were found.
+references:
+    - https://attack.mitre.org/techniques/T1053/005/
+author: Frank Chisom Emmanuel
+date: 2026-12-19
+tags:
+    - attack.persistence
+    - attack.execution
+    - attack.t1053.005
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4698
+        # Covers ArtxAg_, ArtxAgB_, ArtxRelay, ArtxHarv, ArtxW_ and numbered variants
+        TaskName|startswith: '\Artx'
+    condition: selection
+falsepositives:
+    - None known
+level: critical

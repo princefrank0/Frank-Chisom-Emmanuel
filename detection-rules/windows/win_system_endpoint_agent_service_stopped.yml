@@ -1,0 +1,33 @@
+title: Endpoint Security Agent Service Stopped
+id: 8c3a6306-15f8-4329-802e-9dc2ad7e5e60
+status: experimental
+description: |
+    Detects the Trend Micro Deep Security Agent service entering the stopped
+    state. Stopping the endpoint agent is a common step before payload
+    execution.
+
+    The original SIEM rule used OSQuery service inventory against a lookup
+    table of known services. This Sigma version uses the Service Control
+    Manager state-change event, which more environments collect.
+references:
+    - https://attack.mitre.org/techniques/T1562/001/
+author: Frank Chisom Emmanuel
+date: 2026-12-19
+tags:
+    - attack.defense-evasion
+    - attack.t1562.001
+logsource:
+    product: windows
+    service: system
+detection:
+    selection:
+        Provider_Name: 'Service Control Manager'
+        EventID: 7036
+        param1:
+            - 'Trend Micro Deep Security Agent'
+            - 'ds_agent'
+        param2: 'stopped'
+    condition: selection
+falsepositives:
+    - Agent upgrades and planned maintenance
+level: high

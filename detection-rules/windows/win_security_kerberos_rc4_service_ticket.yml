@@ -1,0 +1,38 @@
+title: Kerberos Service Ticket Requested With RC4 Encryption
+id: 5a567400-e734-4bc9-b655-5004d4e1840c
+status: experimental
+description: |
+    Detects Kerberos service tickets issued with RC4-HMAC encryption (0x17),
+    a sign of Kerberoasting in domains that otherwise use AES.
+
+    Tuning note: in production the noise came from one endpoint management
+    service account. The SIEM's exception editor only offered attributes in
+    the rule's Group By fields, which did not include the user. The fix was
+    an exception on the specific service name, not on the account or host,
+    so an attacker using a different SPN still fires.
+references:
+    - https://attack.mitre.org/techniques/T1558/003/
+author: Frank Chisom Emmanuel
+date: 2026-12-19
+tags:
+    - attack.credential-access
+    - attack.t1558.003
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4769
+        TicketEncryptionType: '0x17'
+        Status: '0x0'
+    filter_machine_accounts:
+        ServiceName|endswith: '$'
+    filter_krbtgt:
+        ServiceName: 'krbtgt'
+    filter_known_service:
+        # Replace with the service name confirmed legitimate after baselining
+        ServiceName: 'svc_endpoint_mgmt'
+    condition: selection and not 1 of filter_*
+falsepositives:
+    - Legacy applications that only support RC4. Fix at source by enabling AES on the service account.
+level: medium

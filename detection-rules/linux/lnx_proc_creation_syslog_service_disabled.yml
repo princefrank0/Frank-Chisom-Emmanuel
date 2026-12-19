@@ -1,0 +1,44 @@
+title: Linux Syslog Service Stopped, Disabled or Masked
+id: da7fd3a4-0b6e-477e-a949-0309ad2c2450
+status: experimental
+description: |
+    Detects systemctl, service or chkconfig stopping, disabling, killing or
+    masking the syslog service.
+
+    Tuning note: the original SIEM rule matched verbs as bare substrings
+    (".*kill.*"), so read-only commands such as "systemctl show
+    systemd-rfkill.service" fired a severity 9 alert. Matching the verb as a
+    separate token fixed the noise, and adding "mask" closed a gap the
+    original rule missed.
+references:
+    - https://attack.mitre.org/techniques/T1562/004/
+author: Frank Chisom Emmanuel
+date: 2026-12-19
+tags:
+    - attack.defense-evasion
+    - attack.t1562.004
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection_tool:
+        Image|endswith:
+            - '/systemctl'
+            - '/service'
+            - '/chkconfig'
+    selection_target:
+        CommandLine|contains:
+            - 'rsyslog'
+            - 'syslog-ng'
+            - 'syslog.service'
+    selection_verb:
+        CommandLine|contains:
+            - ' stop '
+            - ' disable '
+            - ' kill '
+            - ' mask '
+            - ' off'
+    condition: all of selection_*
+falsepositives:
+    - Planned maintenance of the logging service. Match against change records.
+level: high

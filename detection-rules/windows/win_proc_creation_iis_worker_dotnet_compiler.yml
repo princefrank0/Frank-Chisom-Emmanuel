@@ -1,0 +1,39 @@
+title: IIS Worker Process Launches the VB or C# Compiler
+id: afd099be-20ea-41b7-a074-282a688a9c1b
+status: experimental
+description: |
+    Detects w3wp.exe launching the .NET VB or C# compiler. NemesIIS injects
+    VB.NET code that IIS compiles before running, so the compile step leaves
+    a trace even when the attacker launches nothing else.
+
+    In a fleet hunt over 3,371 events from 23 servers, this pattern flagged
+    four servers that a shell-only search had missed. Exploit requests showed
+    as a pair of vbc.exe launches about a second apart followed by cvtres.exe,
+    and three servers were hit seconds apart in the same order.
+
+    This is a hunting-grade rule. Legitimate first-request compilation after
+    a deployment or app pool recycle produces the same events, so compare
+    against each server's own baseline before escalating.
+references:
+    - https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748
+    - https://attack.mitre.org/techniques/T1190/
+author: Frank Chisom Emmanuel
+date: 2026-12-19
+tags:
+    - attack.initial-access
+    - attack.t1190
+    - attack.defense-evasion
+    - attack.t1127
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection:
+        ParentImage|endswith: '\w3wp.exe'
+        Image|endswith:
+            - '\vbc.exe'
+            - '\csc.exe'
+    condition: selection
+falsepositives:
+    - Dynamic compilation of ASPX pages after deployment, app pool recycle or cache clear
+level: medium

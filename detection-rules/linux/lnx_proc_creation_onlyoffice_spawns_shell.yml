@@ -1,0 +1,45 @@
+title: ONLYOFFICE Web Process Spawns a Shell
+id: c6a47d47-949e-44f6-a283-2311f83b116b
+status: experimental
+description: |
+    Detects the Mono or HyperFastCgi process serving ONLYOFFICE Workspace /
+    Community Server launching a shell, download tool or a binary from /tmp.
+    Written for the CVE-2026-142119 hunt, where exploitation planted a
+    hidden file in /tmp and ran it through the web application.
+
+    Capture memory before editing Web.config on a matching host: the edit
+    restarts the application and destroys volatile evidence.
+references:
+    - https://attack.mitre.org/techniques/T1190/
+    - https://attack.mitre.org/techniques/T1505/003/
+author: Frank Chisom Emmanuel
+date: 2026-12-19
+tags:
+    - attack.initial-access
+    - attack.t1190
+    - attack.persistence
+    - attack.t1505.003
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection_parent:
+        ParentImage|endswith:
+            - '/mono'
+            - '/mono-sgen'
+            - '/hyperfastcgi'
+            - '/HyperFastCgi'
+    selection_child_name:
+        Image|endswith:
+            - '/sh'
+            - '/bash'
+            - '/dash'
+            - '/env'
+            - '/curl'
+            - '/wget'
+    selection_child_tmp:
+        Image|startswith: '/tmp/'
+    condition: selection_parent and 1 of selection_child_*
+falsepositives:
+    - Unlikely on a production document server
+level: critical

@@ -1,0 +1,42 @@
+title: Endpoint Management Agent Binary Modified
+id: 239a39f6-7f51-4f4f-bd48-4efcbf676c6f
+status: experimental
+description: |
+    Detects an executable or library in the Configuration Manager client
+    folder being written by a process other than the client's own installer
+    or update components. In an intrusion on payment servers, the attacker
+    replaced four signed agent executables, which then relaunched the
+    attacker's commands after every cleanup.
+
+    Pair with a periodic signature check of the folder: a replaced binary
+    loses its valid Microsoft signature.
+references:
+    - https://attack.mitre.org/techniques/T1554/
+author: Frank Chisom Emmanuel
+date: 2026-12-19
+tags:
+    - attack.persistence
+    - attack.t1554
+    - attack.defense-evasion
+    - attack.t1036.005
+logsource:
+    product: windows
+    category: file_event
+detection:
+    selection:
+        TargetFilename|startswith: 'C:\Windows\CCM\'
+        TargetFilename|endswith:
+            - '.exe'
+            - '.dll'
+    filter_ccm:
+        Image|startswith: 'C:\Windows\CCM\'
+    filter_installers:
+        Image|endswith:
+            - '\ccmsetup.exe'
+            - '\msiexec.exe'
+            - '\TrustedInstaller.exe'
+            - '\TiWorker.exe'
+    condition: selection and not 1 of filter_*
+falsepositives:
+    - Client upgrades pushed by a different installer. Baseline during a known upgrade window.
+level: high
